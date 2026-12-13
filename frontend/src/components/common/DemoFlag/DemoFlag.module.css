@@ -1,0 +1,18 @@
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #f2dfbe;
+  border-radius: var(--tm-r-pill);
+  background-color: var(--tm-warning-soft);
+  color: var(--tm-amber-700);
+  font-size: var(--tm-fs-caption);
+  line-height: var(--tm-lh-caption);
+  font-weight: var(--tm-fw-semibold);
+  white-space: nowrap;
+}
+
+.flag svg {
+  color: currentColor;
+}

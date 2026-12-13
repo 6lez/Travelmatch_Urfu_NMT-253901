@@ -1,0 +1,35 @@
+/* =====================================================================
+   TravelMatch · Прогресс (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (класс .progress).
+   ===================================================================== */
+
+.progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e9eef4;
+}
+
+.bar {
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0095ff, #0070c1);
+}
+
+.indeterminate {
+  width: 38%;
+  animation: indeterminate 1.6s var(--tm-ease) infinite;
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}

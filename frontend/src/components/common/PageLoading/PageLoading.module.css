@@ -1,0 +1,31 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tm-space-3);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--tm-blue-100);
+  border-top-color: var(--tm-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.lines {
+  display: flex;
+  width: min(420px, 100%);
+  flex-direction: column;
+  gap: var(--tm-space-2);
+  align-items: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

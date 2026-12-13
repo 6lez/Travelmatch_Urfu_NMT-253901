@@ -1,0 +1,66 @@
+/* =====================================================================
+   TravelMatch · Чипы (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (класс .chip).
+   ===================================================================== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--tm-border);
+  border-radius: 20px;
+  background: var(--tm-surface);
+  color: var(--tm-text-2);
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: default;
+}
+
+.chip button {
+  border: 0;
+  background: transparent;
+  color: var(--tm-text-3);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chip b {
+  color: var(--tm-text);
+  font-weight: 600;
+}
+
+.chip--on {
+  background: var(--tm-brand-50);
+  border-color: #bfdfff;
+  color: var(--tm-brand);
+}
+
+.chip--on b {
+  color: var(--tm-brand);
+}
+
+.muted {
+  background-color: var(--tm-surface-2);
+  border-color: transparent;
+  color: var(--tm-text-3);
+}
+
+.action {
+  font-family: inherit;
+  transition:
+    background-color var(--tm-dur-fast) var(--tm-ease),
+    border-color var(--tm-dur-fast) var(--tm-ease);
+}
+
+.action:hover {
+  border-color: #c2cad4;
+  background-color: var(--tm-surface-2);
+}
+
+.action:focus-visible {
+  outline: none;
+  box-shadow: var(--tm-shadow-focus);
+}

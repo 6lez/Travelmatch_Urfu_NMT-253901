@@ -1,0 +1,70 @@
+/* =====================================================================
+   TravelMatch · Пустое состояние (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (классы .empty / .empty__ic).
+   ===================================================================== */
+
+.empty {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 44px 20px;
+  text-align: center;
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: var(--tm-brand-50);
+  color: var(--tm-brand-500);
+}
+
+.art svg {
+  width: 28px;
+  height: 28px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+
+.description {
+  margin: 0 0 16px;
+  color: var(--tm-text-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--tm-text-3);
+}
+
+@media (max-width: 700px) {
+  .empty {
+    padding: 32px 16px;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}

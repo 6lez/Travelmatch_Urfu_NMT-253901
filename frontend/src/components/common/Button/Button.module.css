@@ -1,0 +1,133 @@
+/* =====================================================================
+   TravelMatch · Кнопки (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (класс .btn).
+   ===================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--tm-border-2);
+  border-radius: var(--tm-r-sm);
+  background: var(--tm-surface);
+  color: var(--tm-text);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--tm-dur-fast) var(--tm-ease),
+    border-color var(--tm-dur-fast) var(--tm-ease),
+    color var(--tm-dur-fast) var(--tm-ease);
+}
+
+.button:hover:not(:disabled) {
+  border-color: #c2cad4;
+  background: #fdfdfe;
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--tm-shadow-focus);
+}
+
+.primary {
+  background-color: var(--tm-brand);
+  border-color: var(--tm-brand);
+  color: var(--tm-text-inverse);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--tm-brand-600);
+  border-color: var(--tm-brand-600);
+}
+
+.primary:active:not(:disabled) {
+  background-color: var(--tm-blue-800);
+}
+
+.secondary {
+  background-color: var(--tm-surface);
+  border-color: var(--tm-border-2);
+  color: var(--tm-text);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--tm-ink-50);
+  border-color: #c2cad4;
+}
+
+.ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--tm-brand-600);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--tm-brand-50);
+  border-color: transparent;
+}
+
+.danger {
+  background-color: var(--tm-surface);
+  border-color: #f0c7c4;
+  color: var(--tm-danger);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--tm-red-100);
+}
+
+.link {
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  color: var(--tm-brand-600);
+}
+
+.link:hover:not(:disabled) {
+  background-color: var(--tm-brand-50);
+  text-decoration: underline;
+}
+
+.sm {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--tm-r-sm);
+  font-size: 12px;
+}
+
+.block {
+  width: 100%;
+}
+
+.button:disabled {
+  opacity: var(--tm-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.loading {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

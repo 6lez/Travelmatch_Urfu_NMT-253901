@@ -1,0 +1,116 @@
+.rail {
+  position: relative;
+  z-index: var(--tm-z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--tm-rail-w);
+  height: 100vh;
+  padding: 12px 0 10px;
+  background: #fff;
+  border-right: 1px solid var(--tm-border);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, var(--tm-brand-500), var(--tm-brand));
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tm-text-3);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--tm-surface-2);
+  color: var(--tm-brand);
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--tm-shadow-focus);
+}
+
+.active {
+  background: var(--tm-brand-50);
+  color: var(--tm-brand);
+}
+
+.active::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--tm-brand-500);
+}
+
+.count {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--tm-brand);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tm-brand-100);
+  color: var(--tm-brand);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.avatar:hover {
+  text-decoration: none;
+  box-shadow: 0 0 0 3px rgba(0, 149, 255, 0.18);
+}
+
+@media (max-width: 760px) {
+  .rail {
+    display: none;
+  }
+}

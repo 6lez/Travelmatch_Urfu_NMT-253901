@@ -1,0 +1,158 @@
+/* =====================================================================
+   TravelMatch · Глобальные стили
+   Базовый слой поверх design tokens v3.0 (src/styles/tokens.css).
+   Здесь только reset, типографика и общие правила доступности.
+   ===================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--tm-font-sans);
+  font-size: var(--tm-fs-body);
+  /* Как в TravelMatch_hifi_v3.html: unitless 1.45, чтобы межстрочный
+     интервал масштабировался вместе с размером шрифта. */
+  line-height: 1.45;
+  color: var(--tm-text);
+  background-color: var(--tm-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--tm-fs-h1);
+  line-height: var(--tm-lh-h1);
+  font-weight: var(--tm-fw-bold);
+  letter-spacing: var(--tm-tracking-tight);
+}
+
+h2 {
+  font-size: var(--tm-fs-h2);
+  line-height: var(--tm-lh-h2);
+  font-weight: var(--tm-fw-semibold);
+}
+
+h3 {
+  font-size: var(--tm-fs-h3);
+  line-height: var(--tm-lh-h3);
+  font-weight: var(--tm-fw-semibold);
+}
+
+a {
+  color: var(--tm-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Доступность ---------- */
+:focus-visible {
+  outline: 2px solid var(--tm-brand-500);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #d9dee6;
+  background-clip: content-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Брейкпоинты сетки (tokens v2.0) ---------- */
+@media (max-width: 1279px) {
+  :root {
+    --tm-page-margin: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --tm-page-margin: 14px;
+  }
+
+  body {
+    font-size: 13.5px;
+  }
+}

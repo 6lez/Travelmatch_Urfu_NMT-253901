@@ -1,0 +1,57 @@
+/* =====================================================================
+   TravelMatch · Бейджи (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (класс .badge).
+   ===================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--tm-surface-2);
+  color: var(--tm-text-2);
+}
+
+.brand {
+  background-color: var(--tm-brand-50);
+  color: var(--tm-brand);
+}
+
+.success {
+  background-color: var(--tm-ok-bg);
+  color: var(--tm-ok);
+}
+
+.warning {
+  background-color: var(--tm-warn-bg);
+  color: var(--tm-warn);
+}
+
+.danger {
+  background-color: var(--tm-err-bg);
+  color: var(--tm-err);
+}
+
+.selected {
+  background-color: var(--tm-brand);
+  color: var(--tm-text-inverse);
+}
+
+.outline {
+  background-color: var(--tm-surface);
+  border: 1px solid var(--tm-border);
+  color: var(--tm-text-2);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}

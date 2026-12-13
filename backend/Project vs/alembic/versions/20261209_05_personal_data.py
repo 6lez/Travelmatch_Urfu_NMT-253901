@@ -1,0 +1,9 @@
+from alembic import op
+import sqlalchemy as sa
+revision="20261209_05";down_revision="20261209_04";branch_labels=None;depends_on=None
+def upgrade():
+ op.create_table("notifications",sa.Column("id",sa.Integer,primary_key=True),sa.Column("user_id",sa.Integer,sa.ForeignKey("users.id",ondelete="CASCADE"),nullable=False),sa.Column("title",sa.String(160),nullable=False),sa.Column("message",sa.String(1000),nullable=False),sa.Column("type",sa.String(40),nullable=False),sa.Column("link",sa.String(300)),sa.Column("request_id",sa.Integer),sa.Column("option_id",sa.Integer),sa.Column("created_at",sa.DateTime,nullable=False),sa.Column("read_at",sa.DateTime));op.create_index("ix_notifications_user_id","notifications",["user_id"])
+ op.create_table("collections",sa.Column("id",sa.Integer,primary_key=True),sa.Column("user_id",sa.Integer,sa.ForeignKey("users.id",ondelete="CASCADE"),nullable=False),sa.Column("name",sa.String(120),nullable=False),sa.Column("note",sa.String(1000)),sa.Column("created_at",sa.DateTime,nullable=False),sa.Column("updated_at",sa.DateTime,nullable=False),sa.UniqueConstraint("user_id","name"));op.create_index("ix_collections_user_id","collections",["user_id"])
+ op.create_table("collection_items",sa.Column("id",sa.Integer,primary_key=True),sa.Column("collection_id",sa.Integer,sa.ForeignKey("collections.id",ondelete="CASCADE"),nullable=False),sa.Column("option_id",sa.Integer,sa.ForeignKey("Вариантыпоездки.id_варианта",ondelete="CASCADE"),nullable=False),sa.UniqueConstraint("collection_id","option_id"))
+ op.create_table("saved_variants",sa.Column("id",sa.Integer,primary_key=True),sa.Column("user_id",sa.Integer,sa.ForeignKey("users.id",ondelete="CASCADE"),nullable=False),sa.Column("option_id",sa.Integer,sa.ForeignKey("Вариантыпоездки.id_варианта",ondelete="CASCADE"),nullable=False),sa.Column("created_at",sa.DateTime,nullable=False),sa.UniqueConstraint("user_id","option_id"))
+def downgrade():pass

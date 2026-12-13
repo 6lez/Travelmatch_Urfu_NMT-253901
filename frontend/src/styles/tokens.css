@@ -1,0 +1,192 @@
+/* =====================================================================
+   TravelMatch · Design tokens (Итерация 3, дизайн v3)
+   Единый источник значений для UI-kit и frontend.
+   Источник: TravelMatch_hifi_v3.html (переменные :root).
+   Версия 3.0. Значения v2 сохранены как совместимые псевдонимы.
+   ===================================================================== */
+
+:root {
+  /* ---------- 1. Палитра бренда (синий логотипа) ---------- */
+  --tm-brand: #0070c1; /* тёмно-синий из логотипа */
+  --tm-brand-600: #0b7fd4;
+  --tm-brand-500: #0095ff; /* яркий синий из логотипа */
+  --tm-brand-100: #d8ecff;
+  --tm-brand-50: #edf6ff;
+
+  /* Совместимые имена синей шкалы v2 */
+  --tm-blue-900: #05345c;
+  --tm-blue-800: #064a80;
+  --tm-blue-700: #0070c1;
+  --tm-blue-600: #0b7fd4;
+  --tm-blue-500: #0095ff;
+  --tm-blue-300: #8fcbff;
+  --tm-blue-100: #d8ecff;
+  --tm-blue-50: #edf6ff;
+
+  /* ---------- 2. Палитра: успех ---------- */
+  --tm-ok: #12925b;
+  --tm-ok-bg: #e7f6ef;
+  --tm-green-700: #0c6e45;
+  --tm-green-600: #12925b;
+  --tm-green-500: #1baf70;
+  --tm-green-100: #e7f6ef;
+  --tm-green-50: #f2fbf7;
+
+  /* ---------- 3. Палитра: предупреждение ---------- */
+  --tm-warn: #b26a00;
+  --tm-warn-bg: #fff3df;
+  --tm-amber-700: #8a5200;
+  --tm-amber-600: #b26a00;
+  --tm-amber-100: #fff3df;
+  --tm-amber-50: #fff9ef;
+
+  /* ---------- 4. Палитра: ошибка ---------- */
+  --tm-err: #c7362f;
+  --tm-err-bg: #fdecea;
+  --tm-info-bg: #edf6ff;
+  --tm-red-700: #9c2620;
+  --tm-red-600: #c7362f;
+  --tm-red-100: #fdecea;
+  --tm-red-50: #fef5f4;
+
+  /* ---------- 5. Нейтральная шкала ---------- */
+  --tm-ink-900: #191d23;
+  --tm-ink-800: #2a313b;
+  --tm-ink-700: #3d4652;
+  --tm-ink-600: #5a6472;
+  --tm-ink-500: #6f7a88;
+  --tm-ink-400: #8b95a3;
+  --tm-ink-300: #b4bcc6;
+  --tm-ink-200: #d4dae2;
+  --tm-ink-100: #e4e8ee;
+  --tm-ink-50: #f9fafc;
+  --tm-white: #ffffff;
+
+  /* ---------- 6. Семантические роли ---------- */
+  --tm-bg: #f3f5f8;
+  --tm-surface: #ffffff;
+  --tm-surface-2: #f9fafc;
+  --tm-surface-sunken: var(--tm-surface-2);
+  --tm-border: #e4e8ee;
+  --tm-border-2: #d4dae2;
+  --tm-border-strong: var(--tm-border-2);
+  --tm-text: #191d23;
+  --tm-text-2: #5a6472;
+  --tm-text-secondary: var(--tm-text-2);
+  --tm-text-3: #8b95a3;
+  --tm-text-muted: var(--tm-text-3);
+  --tm-text-inverse: var(--tm-white);
+
+  --tm-primary: var(--tm-brand);
+  --tm-primary-hover: var(--tm-brand-600);
+  --tm-primary-active: var(--tm-blue-800);
+  --tm-primary-soft: var(--tm-brand-50);
+  --tm-primary-tint: #f4faff;
+
+  --tm-success: var(--tm-green-600);
+  --tm-success-soft: var(--tm-green-100);
+  --tm-warning: var(--tm-amber-600);
+  --tm-warning-soft: var(--tm-amber-100);
+  --tm-danger: var(--tm-red-600);
+  --tm-danger-soft: var(--tm-red-100);
+
+  /* ---------- 7. Типографика ---------- */
+  --tm-font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --tm-font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, 'Cascadia Mono', 'Courier New',
+    monospace;
+
+  --tm-fs-display: 28px;
+  --tm-lh-display: 36px;
+  --tm-fs-h1: 22px;
+  --tm-lh-h1: 28px;
+  --tm-fs-h2: 18px;
+  --tm-lh-h2: 26px;
+  --tm-fs-h3: 16px;
+  --tm-lh-h3: 24px;
+  --tm-fs-body: 14px;
+  --tm-lh-body: 21px;
+  --tm-fs-body-s: 13px;
+  --tm-lh-body-s: 20px;
+  --tm-fs-caption: 12px;
+  --tm-lh-caption: 18px;
+  --tm-fs-overline: 11px;
+  --tm-lh-overline: 16px;
+
+  --tm-fw-regular: 400;
+  --tm-fw-medium: 500;
+  --tm-fw-semibold: 600;
+  --tm-fw-bold: 700;
+
+  --tm-tracking-overline: 0.06em;
+  --tm-tracking-tight: -0.01em;
+
+  /* ---------- 8. Сетка, каркас и отступы ---------- */
+  --tm-col: 12;
+  --tm-gutter: 16px;
+  --tm-page-margin: 26px;
+  --tm-container: 1240px;
+  --tm-rail-w: 60px;
+  --tm-panel-w: 272px;
+  --tm-topbar-h: 56px;
+  --tm-sidebar: var(--tm-panel-w);
+  --tm-header: var(--tm-topbar-h);
+
+  --tm-space-1: 4px;
+  --tm-space-2: 8px;
+  --tm-space-3: 12px;
+  --tm-space-4: 16px;
+  --tm-space-5: 20px;
+  --tm-space-6: 24px;
+  --tm-space-8: 32px;
+  --tm-space-10: 40px;
+  --tm-space-12: 48px;
+  --tm-space-16: 64px;
+
+  /* ---------- 9. Радиусы ---------- */
+  --tm-r-xs: 6px;
+  --tm-r-sm: 8px;
+  --tm-r-md: 12px;
+  --tm-r-lg: 16px;
+  --tm-r-xl: 20px;
+  --tm-r-pill: 999px;
+
+  /* ---------- 10. Тени ---------- */
+  --tm-shadow-1: 0 1px 2px rgba(20, 30, 45, 0.06), 0 1px 3px rgba(20, 30, 45, 0.04);
+  --tm-shadow-2: 0 6px 20px rgba(20, 30, 45, 0.1), 0 2px 6px rgba(20, 30, 45, 0.06);
+  --tm-shadow-3: 0 20px 48px rgba(16, 26, 40, 0.18);
+  --tm-shadow-xs: var(--tm-shadow-1);
+  --tm-shadow-sm: var(--tm-shadow-1);
+  --tm-shadow-md: var(--tm-shadow-2);
+  --tm-shadow-lg: var(--tm-shadow-3);
+  --tm-shadow-focus: 0 0 0 3px rgba(0, 149, 255, 0.3);
+  --tm-focus: var(--tm-shadow-focus);
+
+  /* ---------- 11. Границы и состояния ---------- */
+  --tm-border-w: 1px;
+  --tm-border-w-strong: 2px;
+  --tm-disabled-opacity: 0.5;
+  --tm-hover-tint: rgba(0, 112, 193, 0.06);
+  --tm-active-tint: rgba(0, 112, 193, 0.12);
+
+  /* ---------- 12. Движение ---------- */
+  --tm-dur-fast: 120ms;
+  --tm-dur-base: 180ms;
+  --tm-dur-slow: 320ms;
+  --tm-ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --tm-skeleton-dur: 1.2s;
+
+  /* ---------- 13. Слои ---------- */
+  --tm-z-sticky: 20;
+  --tm-z-compare: 40;
+  --tm-z-notif: 55;
+  --tm-z-modal: 100;
+  --tm-z-toast: 120;
+}
+
+/* Брейкпоинты (для CSS media queries и Figma-фреймов):
+   xs  — 0…759    · телефон
+   md  — 760…1099 · планшет: рейл + рабочая область, панель скрыта
+   lg  — 1100+    · desktop: рейл + панель + рабочая область */

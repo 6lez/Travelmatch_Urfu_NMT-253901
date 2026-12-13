@@ -1,0 +1,237 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--tm-fs-body-s);
+  line-height: var(--tm-lh-body-s);
+  font-weight: var(--tm-fw-semibold);
+  color: var(--tm-ink-700);
+}
+
+.required {
+  margin-left: 2px;
+  color: var(--tm-danger);
+}
+
+.hint {
+  font-size: var(--tm-fs-caption);
+  line-height: 1.45;
+  color: var(--tm-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--tm-fs-caption);
+  line-height: var(--tm-lh-caption);
+  color: var(--tm-danger);
+}
+
+.control {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--tm-border-strong);
+  border-radius: var(--tm-r-sm);
+  background-color: var(--tm-surface);
+  color: var(--tm-text);
+  font: inherit;
+  appearance: none;
+  transition:
+    border-color var(--tm-dur-fast) var(--tm-ease),
+    box-shadow var(--tm-dur-fast) var(--tm-ease);
+}
+
+.control::placeholder {
+  color: var(--tm-ink-400);
+}
+
+.control:hover {
+  border-color: var(--tm-ink-400);
+}
+
+.control:focus,
+.control:focus-visible {
+  outline: none;
+  border-color: var(--tm-blue-500);
+  box-shadow: var(--tm-shadow-focus);
+}
+
+.control:disabled {
+  background-color: var(--tm-ink-50);
+  color: var(--tm-ink-400);
+  cursor: not-allowed;
+}
+
+.select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7A89' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.wrap > svg {
+  position: absolute;
+  left: 12px;
+  color: var(--tm-ink-400);
+  pointer-events: none;
+}
+
+.withIcon {
+  padding-left: 38px;
+}
+
+.withSuffix {
+  padding-right: 40px;
+}
+
+.suffix {
+  position: absolute;
+  right: 12px;
+  font-size: var(--tm-fs-body-s);
+  color: var(--tm-text-muted);
+  pointer-events: none;
+}
+
+.date {
+  padding-right: 38px;
+  font-variant-numeric: tabular-nums;
+}
+
+.date::-webkit-calendar-picker-indicator {
+  width: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.calendarButton {
+  position: absolute;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tm-r-xs);
+  background: none;
+  color: var(--tm-ink-500);
+  cursor: pointer;
+}
+
+.calendarButton:hover {
+  background-color: var(--tm-ink-50);
+  color: var(--tm-ink-800);
+}
+
+.calendarButton:focus-visible {
+  outline: none;
+  box-shadow: var(--tm-shadow-focus);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  overflow: hidden;
+  border: 1px solid var(--tm-border-strong);
+  border-radius: var(--tm-r-sm);
+  background-color: var(--tm-surface);
+}
+
+.stepperButton {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 40px;
+  border: 0;
+  background-color: var(--tm-surface);
+  color: var(--tm-ink-600);
+  cursor: pointer;
+}
+
+.stepperButton:hover {
+  background-color: var(--tm-ink-50);
+}
+
+.stepperButton:focus-visible {
+  outline: none;
+  box-shadow: inset var(--tm-shadow-focus);
+}
+
+.stepperInput {
+  width: 56px;
+  height: 40px;
+  border: 0;
+  text-align: center;
+  font: inherit;
+  font-weight: var(--tm-fw-semibold);
+  color: var(--tm-text);
+  background: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.stepperInput::-webkit-outer-spin-button,
+.stepperInput::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.stepperInput:focus-visible {
+  outline: none;
+  box-shadow: inset var(--tm-shadow-focus);
+}
+
+.invalid .control {
+  border-color: var(--tm-danger);
+  background-color: var(--tm-red-50);
+}
+
+.invalid .control:focus,
+.invalid .control:focus-visible {
+  border-color: var(--tm-danger);
+  box-shadow: 0 0 0 3px rgba(192, 42, 30, 0.18);
+}
+
+.invalid .stepper {
+  border-color: var(--tm-danger);
+  background-color: var(--tm-red-50);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: var(--tm-fs-body-s);
+  line-height: var(--tm-lh-body-s);
+  color: var(--tm-ink-700);
+}
+
+.checkInput {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex: 0 0 auto;
+  accent-color: var(--tm-primary);
+  cursor: pointer;
+}
+
+.checkInput:focus-visible {
+  outline: 2px solid var(--tm-blue-500);
+  outline-offset: 2px;
+}

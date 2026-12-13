@@ -1,0 +1,90 @@
+/* =====================================================================
+   TravelMatch · Шаги (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (классы .steps / .step).
+   ===================================================================== */
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 18px;
+  flex-wrap: wrap;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--tm-text-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--tm-border-2);
+  border-radius: 50%;
+  background: var(--tm-surface);
+  color: var(--tm-text-2);
+  font-size: 11px;
+}
+
+.line {
+  width: 26px;
+  height: 1px;
+  background: var(--tm-border-2);
+}
+
+.done {
+  color: var(--tm-text-2);
+}
+
+.done .number {
+  background: var(--tm-ok);
+  border-color: var(--tm-ok);
+  color: var(--tm-text-inverse);
+}
+
+.current {
+  color: var(--tm-brand);
+  font-weight: 600;
+}
+
+.current .number {
+  background: var(--tm-brand);
+  border-color: var(--tm-brand);
+  color: var(--tm-text-inverse);
+}
+
+@media (max-width: 1023px) {
+  .line {
+    width: 24px;
+    margin: 0 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .stepper {
+    gap: 6px;
+  }
+
+  .item {
+    font-size: 12px;
+  }
+
+  .line {
+    width: 14px;
+    margin: 0 5px;
+  }
+
+  .text {
+    display: none;
+  }
+
+  .current .text {
+    display: inline;
+  }
+}

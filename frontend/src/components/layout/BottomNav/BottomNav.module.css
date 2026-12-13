@@ -1,0 +1,46 @@
+.bottomnav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .bottomnav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--tm-z-compare);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px 8px;
+    background-color: var(--tm-surface);
+    border-top: 1px solid var(--tm-border);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--tm-ink-500);
+    font-size: 10.5px;
+    font-weight: var(--tm-fw-semibold);
+    text-decoration: none;
+  }
+
+  .item:hover {
+    text-decoration: none;
+  }
+
+  .item:focus-visible {
+    outline: none;
+    border-radius: var(--tm-r-sm);
+    box-shadow: var(--tm-shadow-focus);
+  }
+
+  .active {
+    color: var(--tm-primary);
+  }
+}

@@ -1,0 +1,146 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--tm-z-notif) - 1);
+  background: rgba(20, 30, 45, 0.18);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--tm-z-notif);
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: 92vw;
+  background: #fbfcfd;
+  border-left: 1px solid var(--tm-border);
+  box-shadow: -8px 0 30px rgba(20, 30, 45, 0.06);
+  transform: translateX(102%);
+  transition: transform 0.22s ease;
+}
+
+.open {
+  transform: translateX(0);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--tm-border);
+}
+
+.head b {
+  font-size: 14px;
+}
+
+.headAction {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tm-brand);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.headAction:hover {
+  text-decoration: underline;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--tm-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tm-text-2);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--tm-brand);
+  border-color: var(--tm-blue-300);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--tm-border);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  border-color: var(--tm-blue-300);
+  background: var(--tm-surface-2);
+}
+
+.unread {
+  border-color: var(--tm-blue-300);
+  background: var(--tm-brand-50);
+}
+
+.itemIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 8px;
+  background: var(--tm-brand-50);
+  color: var(--tm-brand);
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.itemText b {
+  font-size: 13px;
+}
+
+.itemText span {
+  font-size: 12px;
+  color: var(--tm-text-3);
+  line-height: 1.4;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--tm-brand-500);
+}
+
+.note {
+  padding: 10px;
+  color: var(--tm-text-3);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}

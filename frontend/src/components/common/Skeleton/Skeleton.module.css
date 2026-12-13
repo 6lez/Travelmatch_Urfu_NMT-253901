@@ -1,0 +1,38 @@
+.skeleton {
+  display: block;
+  border-radius: var(--tm-r-sm);
+  background: linear-gradient(90deg, #edf1f5 25%, #f7f9fb 37%, #edf1f5 63%);
+  background-size: 400% 100%;
+  animation: shimmer var(--tm-skeleton-dur) ease-in-out infinite;
+}
+
+.line {
+  height: 12px;
+}
+
+.lineLg {
+  height: 18px;
+}
+
+.media {
+  height: 104px;
+  border-radius: 0;
+}
+
+.button {
+  height: 36px;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}

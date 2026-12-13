@@ -1,0 +1,113 @@
+/* =====================================================================
+   TravelMatch · Тосты (UI-kit v3)
+   Перенесено из TravelMatch_hifi_v3.html (класс .toast).
+   ===================================================================== */
+
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: var(--tm-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #14202b;
+  color: var(--tm-text-inverse);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: var(--tm-shadow-2);
+  opacity: 0;
+  transform: translateX(-50%) translateY(-20px);
+  transition: 0.2s;
+  pointer-events: none;
+  z-index: 70;
+  animation: toastin var(--tm-dur-base) var(--tm-ease);
+}
+
+.toast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.leaving {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-20px);
+}
+
+@keyframes toastin {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.success {
+  background: var(--tm-green-700);
+}
+
+.error {
+  background: var(--tm-red-700);
+}
+
+.icon {
+  flex: 0 0 auto;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+}
+
+.close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 1px;
+  border: 0;
+  border-radius: var(--tm-r-xs);
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.close:hover {
+  opacity: 1;
+}
+
+.close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .toasts {
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 84px;
+  }
+}
