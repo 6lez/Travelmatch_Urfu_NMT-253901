@@ -1054,3 +1054,14 @@
 2026-12-12 20:44:22,293 | INFO | request_id=78a0f7892b6443d0b816a3b1792b0a9b GET /trip-requests/1/saved-variants -> 200 0.0ms
 2026-12-12 20:44:22,295 | INFO | request_id=abc06e40344a4269a14ce567c7cbff55 GET /trip-requests/1/history -> 200 16.0ms
 2026-12-12 20:44:22,301 | INFO | request_id=9f79974e36aa49e098e7cceaa1e18970 GET /trip-requests/1/options -> 200 16.0ms
+2026-12-14 07:29:05,709 | INFO | request_id=aded20960e854e29aef6295acc1b4a3f POST /auth/refresh -> 401 35.5ms
+2026-12-14 07:29:07,588 | INFO | request_id=a6e68b69259c47fca6c6f28aa4a43793 POST /auth/login -> 200 60.4ms
+2026-12-14 07:29:07,639 | INFO | request_id=e47c10f7eac145debb454a7ceaf38f61 GET /destinations -> 200 12.6ms
+2026-12-14 07:29:07,642 | INFO | request_id=e3164caa7f7844498d4fd122c8ac2c44 GET /trip-requests -> 200 13.2ms
+2026-12-14 07:29:07,703 | INFO | request_id=59ff9796638d4bebab080efda7dfdc8f GET /trip-requests/15/saved-variants -> 200 28.3ms
+2026-12-14 07:29:07,709 | INFO | request_id=6a02f18c5ba94d1184893605594a2764 GET /trip-requests/9/history -> 200 17.2ms
+2026-12-14 07:29:07,713 | INFO | request_id=8ab7b46a31164979887795be6468f838 GET /trip-requests/15/history -> 200 40.3ms
+2026-12-14 07:29:07,716 | INFO | request_id=b921a9ccf7da4199bc9af189ee083e36 GET /trip-requests/9/options -> 200 24.0ms
+2026-12-14 07:29:07,720 | INFO | request_id=de07fa917f94495f95cd6a03858c93d3 GET /trip-requests/15/options -> 200 51.8ms
+2026-12-14 07:29:07,725 | INFO | request_id=1672598756a148e68346b4d6850f75a1 GET /trip-requests/9/saved-variants -> 200 33.1ms
+2026-12-14 07:29:15,367 | INFO | request_id=0641196473dc4e94909443549b73848b POST /auth/logout -> 204 8.0ms

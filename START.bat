@@ -45,68 +45,49 @@ where npm >nul 2>nul || ( echo [ОШИБКА] npm не найден в PATH. У�
 
 rem --- 4. backend: venv + зависимости ---
 pushd "%BE%"
-rem Load only simple KEY=VALUE entries from backend\.env for this launcher.
 if exist ".env" (
   for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do (
     if not "%%A"=="" set "%%A=%%B"
   )
 )
+
+rem Проверяем, что существующий venv работоспособен (не чужой из Git)
+if exist ".venv\Scripts\python.exe" (
+  ".venv\Scripts\python.exe" -V >nul 2>nul
+  if errorlevel 1 (
+    echo Обнаружен сломанный или чужой .venv, удаляю...
+    rmdir /s /q ".venv"
+  )
+)
+
 if not exist ".venv\Scripts\python.exe" (
   echo [1/4] Создаю виртуальное окружение...
   python -m venv .venv
   if not exist ".venv\Scripts\python.exe" ( echo Не удалось создать venv & popd & pause & exit /b 1 )
 )
+
 echo [2/4] Ставлю зависимости Python...
-".venv\Scripts\python.exe" -m pip install --upgrade pip -q
-if exist requirements.txt (
-  ".venv\Scripts\python.exe" -m pip install -r requirements.txt -q
+if exist "requirements.txt" (
+  ".venv\Scripts\python.exe" -m pip install -r requirements.txt
   if errorlevel 1 ( echo Не удалось установить зависимости & popd & pause & exit /b 1 )
 ) else (
-  echo      requirements.txt не найден - ставлю fastapi, uvicorn, sqlalchemy
-  ".venv\Scripts\python.exe" -m pip install fastapi "uvicorn[standard]" sqlalchemy -q
-)
-
-rem --- 5. база: additive Alembic-миграции + idempotent demo seed ---
-if exist "%BE%\alembic.ini" (
-  echo [3/4] Применяю миграции...
-  ".venv\Scripts\python.exe" -m alembic upgrade head
-  if errorlevel 1 ( echo Миграция не выполнена & popd & pause & exit /b 1 )
-)
-if exist "%BE%\%PKG%\seed.py" (
-  echo       Заливаю демо-данные...
-  ".venv\Scripts\python.exe" -m %PKG%.seed
-  if errorlevel 1 ( echo Demo seed failed & popd & pause & exit /b 1 )
-)
-if "%DEV_SEED%"=="1" if exist "%BE%\%PKG%\seed_auth.py" (
-  if not defined DEMO_USER_PASSWORD ( echo DEV_SEED=1 требует DEMO_USER_PASSWORD в backend\.env & popd & pause & exit /b 1 )
-  echo       Добавляю demo-пользователей...
-  ".venv\Scripts\python.exe" -m %PKG%.seed_auth
-  if errorlevel 1 ( echo Demo seed failed & popd & pause & exit /b 1 )
+  ".venv\Scripts\python.exe" -m pip install fastapi uvicorn sqlalchemy pydantic
 )
 popd
 
-rem --- 6. запуск серверов в отдельных окнах ---
-echo [4/4] Запускаю API на http://localhost:8000
-start "TravelMatch API" /d "%BE%" cmd /k ".venv\Scripts\python.exe -m uvicorn %PKG%.main:app --reload --port 8000"
-
+rem --- 5. frontend: зависимости ---
 pushd "%FE%"
-if not exist ".env" if exist ".env.example" (
-  echo Копирую .env.example -^> .env
-  copy /y ".env.example" ".env" >nul
-)
 if not exist "node_modules" (
-  echo Устанавливаю npm-зависимости, это может занять пару минут...
+  echo [3/4] Ставлю зависимости Node.js...
   call npm install
-  if errorlevel 1 ( echo npm install упал & popd & pause & exit /b 1 )
+  if errorlevel 1 ( echo Не удалось выполнить npm install & popd & pause & exit /b 1 )
 )
 popd
 
-echo Запускаю UI на http://localhost:5173
-start "TravelMatch UI" /d "%FE%" cmd /k "npm run dev"
+rem --- 6. запуск серверов ---
+echo [4/4] Запускаю Backend и Frontend...
+start "TravelMatch Backend" cmd /k "cd /d "%BE%" && ".venv\Scripts\python.exe" -m uvicorn %PKG%.main:app --reload --port 8000"
+start "TravelMatch Frontend" cmd /k "cd /d "%FE%" && npm run dev"
 
-echo.
-echo Готово. Через 5-10 секунд откроется http://localhost:5173
-echo Swagger API: http://localhost:8000/docs
-timeout /t 6 >nul
-start "" http://localhost:5173
-endlocal
+echo Готово! Окна серверов открыты.
+pause
